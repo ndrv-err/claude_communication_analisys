@@ -1,0 +1,16 @@
+# e404 workspace (audit/spec/review intermediates)
+.e404/
+
+# Node / TypeScript toolchain
+node_modules/
+dist/
+
+# Local secrets / config
+.env
+
+# Synced Claude Code logs (large, regenerable via scripts/sync.ps1)
+data/
+
+# Generated communication reviews (quote real prompts from your projects — keep local)
+review.md
+reviews/

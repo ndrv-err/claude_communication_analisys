@@ -1,0 +1,21 @@
+# One service: `analyzer`. Mounts the host Claude Code logs read-only and the
+# repo read-write so the digest + report land back in the project.
+#
+# CLAUDE_LOGS_DIR is read from .env (copy .env.example -> .env). Use forward
+# slashes for Docker Desktop on Windows, e.g. C:/Users/vladi/.claude/projects
+services:
+  analyzer:
+    build: .
+    image: cc-comm-eval:latest
+    working_dir: /work
+    env_file:
+      - .env
+    volumes:
+      # Host transcripts, read-only — the source of truth for sync.
+      - "${CLAUDE_LOGS_DIR}:/logs:ro"
+      # The repo itself, read-write — outputs (data/, .e404/, review.md) land here.
+      - "./:/work"
+      # Keep the image's installed deps from being shadowed by the bind mount.
+      - "/work/node_modules"
+    # Default action; overridden by `docker compose run --rm analyzer npm run <script>`.
+    command: ["npm", "run", "analyze"]

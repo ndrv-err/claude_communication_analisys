@@ -1,0 +1,11 @@
+# Keep the build context small. The repo is bind-mounted at runtime, so the
+# image only needs package.json (copied explicitly in the Dockerfile).
+node_modules
+data
+.e404
+.git
+dist
+*.log
+review.md
+.env
+reviews
